@@ -2,6 +2,10 @@ const express=require('express')
 const recipeController=require('../controllers/recipeController')
 const feedbackController=require('../controllers/feedbackController')
 const userController=require('../controllers/userController')
+const saveRecipeController=require('../controllers/saveRecipeController')
+const downloadController=require('../controllers/downloadController')
+const jwtMiddleware=require('../middleware/jwtMiddleware')
+
 
 const route=new express.Router()
 
@@ -20,6 +24,39 @@ route.post('/register-user',userController.registerUserController)
 
 //Login User
 route.post('/login-user',userController.loginUserController)
+
+
+
+// --------------AUTHORIZED ROTES----------------------------------
+
+//Get Singe Recipe
+route.get('/recipe/:id',jwtMiddleware,recipeController.viewRecipeController)
+
+
+//Get Related Recipe
+route.get('/related-recipe/:id',jwtMiddleware,recipeController.getRelatedController)
+
+//Login User---(ivde jwt middle ware vechale ready avollu soo ippo no use!!)
+route.post('/user-collection/:id',jwtMiddleware,saveRecipeController.addRecipeToCollectionController)
+
+
+
+
+//User Collection---(ivde jwt middle ware vechale ready avollu soo ippo no use!!)
+route.get('/user-collection',saveRecipeController.getUserCollectionController)
+
+
+//Delete Recipe from Collection---(ivde jwt middle ware vechale ready avollu soo ippo no use!!)
+route.delete('/recipe-delete/:id',saveRecipeController.deleteRecipeCollectionController)
+
+
+//Download Recipe---(ivde jwt middle ware vechale ready avollu soo ippo no use!!)
+route.post('/download/:id',jwtMiddleware,downloadController.downloadRecipe)
+
+
+//Get all downloads Recipe---(ivde jwt middle ware vechale ready avollu soo ippo no use!!)
+route.get('/download-list',jwtMiddleware,downloadController.getAllDownloadRecipe)
+
 
 module.exports=route
 
