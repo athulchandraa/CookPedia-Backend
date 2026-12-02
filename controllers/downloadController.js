@@ -22,11 +22,17 @@ exports.downloadRecipe=async(req,res)=>{
     }
 }
 
-
-
+//Get user Downloaded Recipe List
 exports.getAllDownloadRecipe=async(req,res)=>{
     console.log("Inside getAllDownloadRecipe");
     const userMail=req.payload
     const allDownloadList=await downloads.find({userMail})
     res.status(200).json(allDownloadList)
+}
+
+//Get all Dwonloaded list
+exports.getAllDownloadRecipeListAdmin=async(req,res)=>{
+    console.log("Inside getAllDownloadRecipeListAdmin");
+    const allDownloadListforAdmin=await downloads.find()
+    res.status(200).json(allDownloadListforAdmin)
 }

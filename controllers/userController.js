@@ -67,3 +67,11 @@ exports.editUserController=async(req,res)=>{
     await existingUser.save()
     res.status(200).json(existingUser)
 }
+
+
+// Get all User details
+exports.getAllUserController=async(req,res)=>{
+    console.log("Inside GetAllUser Controller");
+    const allUserList=await users.find({role:{$eq:"user"}})
+    res.status(200).json(allUserList)
+}

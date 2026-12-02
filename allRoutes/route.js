@@ -6,6 +6,7 @@ const saveRecipeController=require('../controllers/saveRecipeController')
 const downloadController=require('../controllers/downloadController')
 const jwtMiddleware=require('../middleware/jwtMiddleware')
 const multerMiddleware=require('../middleware/multerMiddleware')
+const adminMiddleware=require('../middleware/adminMiddleware')
 
 
 const route=new express.Router()
@@ -60,13 +61,26 @@ route.get('/download-list',jwtMiddleware,downloadController.getAllDownloadRecipe
 
 
 //Edit user Picture
-
-console.log("JWT",typeof jwtMiddleware);
-console.log("Multer",typeof multerMiddleware);
-console.log("Controller",typeof userController.editUserController);
+// console.log("JWT",typeof jwtMiddleware);
+// console.log("Multer",typeof multerMiddleware);
+// console.log("Controller",typeof userController.editUserController);
 
 
 route.put('/user/:id',jwtMiddleware,multerMiddleware,userController.editUserController)
+
+
+
+// Get all Users by ADMIN
+route.get('/get-users',adminMiddleware,userController.getAllUserController)
+
+//Get all Dwonloads List By ADMIN
+route.get('/get-all-downloads',adminMiddleware,downloadController.getAllDownloadRecipeListAdmin)
+
+//Get all Feedback By ADMIN
+route.get('/get-all-feedback',adminMiddleware,feedbackController.getAllfeedbackListController)
+
+
+
 
 
 module.exports=route
