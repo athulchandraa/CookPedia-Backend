@@ -15,6 +15,8 @@ server.use(cors())
 server.use(express.json())
 server.use(route)
 
+server.use('/uploads',express.static('./uploads'))
+
 const PORT=process.env.PORT
 
 server.listen(PORT,()=>{

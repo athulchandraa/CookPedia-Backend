@@ -56,3 +56,14 @@ exports.loginUserController=async(req,res)=>{
         })
     }
 }
+
+//Edit User Profile
+exports.editUserController=async(req,res)=>{
+    console.log("Inside edit User Controller");
+    const uploadPicture=req.file
+    const{id}=req.params
+    const existingUser=await users.findById({_id:id})
+    existingUser.picture=uploadPicture.filename
+    await existingUser.save()
+    res.status(200).json(existingUser)
+}

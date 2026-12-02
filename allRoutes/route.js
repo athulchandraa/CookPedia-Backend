@@ -5,6 +5,7 @@ const userController=require('../controllers/userController')
 const saveRecipeController=require('../controllers/saveRecipeController')
 const downloadController=require('../controllers/downloadController')
 const jwtMiddleware=require('../middleware/jwtMiddleware')
+const multerMiddleware=require('../middleware/multerMiddleware')
 
 
 const route=new express.Router()
@@ -43,11 +44,11 @@ route.post('/user-collection/:id',jwtMiddleware,saveRecipeController.addRecipeTo
 
 
 //User Collection---(ivde jwt middle ware vechale ready avollu soo ippo no use!!)
-route.get('/user-collection',saveRecipeController.getUserCollectionController)
+route.get('/user-collection',jwtMiddleware,saveRecipeController.getUserCollectionController)
 
 
 //Delete Recipe from Collection---(ivde jwt middle ware vechale ready avollu soo ippo no use!!)
-route.delete('/recipe-delete/:id',saveRecipeController.deleteRecipeCollectionController)
+route.delete('/recipe-delete/:id',jwtMiddleware,saveRecipeController.deleteRecipeCollectionController)
 
 
 //Download Recipe---(ivde jwt middle ware vechale ready avollu soo ippo no use!!)
@@ -56,6 +57,16 @@ route.post('/download/:id',jwtMiddleware,downloadController.downloadRecipe)
 
 //Get all downloads Recipe---(ivde jwt middle ware vechale ready avollu soo ippo no use!!)
 route.get('/download-list',jwtMiddleware,downloadController.getAllDownloadRecipe)
+
+
+//Edit user Picture
+
+console.log("JWT",typeof jwtMiddleware);
+console.log("Multer",typeof multerMiddleware);
+console.log("Controller",typeof userController.editUserController);
+
+
+route.put('/user/:id',jwtMiddleware,multerMiddleware,userController.editUserController)
 
 
 module.exports=route

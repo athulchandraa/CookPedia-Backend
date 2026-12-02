@@ -7,7 +7,7 @@ const jwtMiddleware=(req,res,next)=>{
         try{
             const jwtResponse=jwt.verify(token,process.env.SECRET_KEY)
             req.payload=jwtResponse.userMail
-            req.role=jwtResponse.role
+            req.role=jwtResponse.role      
             next()
         }catch(err){
             console.log(err);
