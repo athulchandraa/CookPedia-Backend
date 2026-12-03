@@ -27,6 +27,9 @@ route.post('/register-user',userController.registerUserController)
 //Login User
 route.post('/login-user',userController.loginUserController)
 
+//All Approved Feedbacks
+route.get('/approved-feedbacks',feedbackController.getallPositiveFeedback)
+
 
 
 // --------------AUTHORIZED ROTES----------------------------------
@@ -69,6 +72,9 @@ route.get('/download-list',jwtMiddleware,downloadController.getAllDownloadRecipe
 route.put('/user/:id',jwtMiddleware,multerMiddleware,userController.editUserController)
 
 
+//--------------ADMIN-------------------------
+
+
 
 // Get all Users by ADMIN
 route.get('/get-users',adminMiddleware,userController.getAllUserController)
@@ -78,6 +84,12 @@ route.get('/get-all-downloads',adminMiddleware,downloadController.getAllDownload
 
 //Get all Feedback By ADMIN
 route.get('/get-all-feedback',adminMiddleware,feedbackController.getAllfeedbackListController)
+
+//Update Feedback Status
+route.put('/feedback/:id',adminMiddleware,feedbackController.updateFeedbackStatusController)
+
+//add Recipe By Admin
+route.post('/add-recipe',adminMiddleware,recipeController.addNewRecipeController)
 
 
 
