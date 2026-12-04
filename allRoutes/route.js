@@ -91,7 +91,11 @@ route.put('/feedback/:id',adminMiddleware,feedbackController.updateFeedbackStatu
 //add Recipe By Admin
 route.post('/add-recipe',adminMiddleware,recipeController.addNewRecipeController)
 
+//Edit Recipe By Admin
+route.put('/edit-recipe/:id',adminMiddleware,recipeController.editRecipeController)
 
+//Delete Recipe By Admin
+route.delete('/delete-recipe/:id',adminMiddleware,recipeController.deleteRecipeController)
 
 
 
